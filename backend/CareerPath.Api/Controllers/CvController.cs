@@ -112,7 +112,7 @@ public class CvController(AppDbContext db, CvTextService cvText, CvAnalysisServi
                 ? StatusCode(StatusCodes.Status502BadGateway, "AI cavab vermədi")
                 : Ok(result);
         }
-        catch (Exception ex) when (ex is HttpRequestException or JsonException)
+        catch (Exception ex) when (!ct.IsCancellationRequested && ex is HttpRequestException or JsonException or TaskCanceledException)
         {
             return StatusCode(StatusCodes.Status502BadGateway,
                 "AI xidməti müvəqqəti əlçatan deyil, bir az sonra yenidən cəhd edin");

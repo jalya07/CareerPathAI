@@ -45,11 +45,12 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<CvTextService>();
 builder.Services.AddScoped<CvAnalysisService>();
+builder.Services.AddScoped<ProfessionService>();
 
 builder.Services.AddHttpClient<GeminiService>(client =>
 {
     client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
-    client.Timeout = TimeSpan.FromSeconds(60);
+    client.Timeout = TimeSpan.FromSeconds(40);
 });
 
 builder.Services.AddControllers();
