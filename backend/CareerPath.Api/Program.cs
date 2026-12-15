@@ -44,6 +44,12 @@ builder.Services.AddAuthorization();
 // Наши сервисы
 builder.Services.AddScoped<TokenService>();
 
+builder.Services.AddHttpClient<GeminiService>(client =>
+{
+    client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
+    client.Timeout = TimeSpan.FromSeconds(60);
+});
+
 builder.Services.AddControllers();
 builder.Services.AddOpenApi(options =>
     options.AddDocumentTransformer<BearerSecuritySchemeTransformer>());
