@@ -35,5 +35,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
         // enum хранится в базе как текст ("Internship"), а не числом
         b.Entity<Course>().Property(c => c.Type).HasConversion<string>();
         b.Entity<Opportunity>().Property(o => o.Type).HasConversion<string>();
+        b.Entity<Course>().Property(c => c.PricingType).HasConversion<string>();
     }
 }

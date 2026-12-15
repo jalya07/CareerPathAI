@@ -63,6 +63,13 @@ builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
 
 var app = builder.Build();
 
+// Загружаем каталог курсов в базу (только новые)
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await DataSeeder.SeedCoursesAsync(db, app.Logger);
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
