@@ -68,6 +68,7 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await DataSeeder.SeedCoursesAsync(db, app.Logger);
+    await DataSeeder.SeedOpportunitiesAsync(db, app.Logger);
 }
 
 if (app.Environment.IsDevelopment())
