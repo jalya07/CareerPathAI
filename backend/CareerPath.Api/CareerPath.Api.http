@@ -1,6 +1,40 @@
-@CareerPath.Api_HostAddress = http://localhost:5106
+@baseUrl = http://localhost:5106
 
-GET {{CareerPath.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### 1. Регистрация
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
 
-###
+{
+  "fullName": "Test User",
+  "email": "test2@careerpath.az",
+  "password": "Test12345",
+  "confirmPassword": "Test12345"
+}
+
+### 1b. Регистрация с разными паролями (должна быть ошибка 400)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Test User",
+  "email": "test3@careerpath.az",
+  "password": "Test12345",
+  "confirmPassword": "Other12345"
+}
+### 2. Вход
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@careerpath.az",
+  "password": "Test12345"
+}
+
+> {% client.global.set("token", response.body.token); %}
+
+### 3. Кто я (с токеном)
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### 4. Кто я (без токена, должно быть 401)
+GET {{baseUrl}}/api/auth/me

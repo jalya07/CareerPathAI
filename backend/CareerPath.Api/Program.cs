@@ -1,6 +1,7 @@
 using System.Text;
 using CareerPath.Api.Data;
 using CareerPath.Api.Models;
+using CareerPath.Api.OpenApi;
 using CareerPath.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -44,7 +45,8 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<TokenService>();
 
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+    options.AddDocumentTransformer<BearerSecuritySchemeTransformer>());
 
 // CORS: API принимает запросы только с нашего фронтенда (Vite)
 builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
@@ -55,7 +57,13 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference(); // документация API: /scalar
+    app.MapScalarApiReference(options =>
+    {
+        options
+            .WithTitle("CareerPath AI API")
+            .WithTheme(ScalarTheme.Purple)
+            .AddPreferredSecuritySchemes("Bearer");
+    });
 }
 
 app.UseCors("frontend");
