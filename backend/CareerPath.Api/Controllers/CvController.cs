@@ -6,6 +6,7 @@ using CareerPath.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 
 namespace CareerPath.Api.Controllers;
 
@@ -13,7 +14,7 @@ namespace CareerPath.Api.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-public class CvController(AppDbContext db, CvTextService cvText, IWebHostEnvironment env) : ControllerBase
+public class CvController(AppDbContext db, CvTextService cvText, CvAnalysisService cvAnalysis, IWebHostEnvironment env) : ControllerBase
 {
     private const long MaxFileSize = 5 * 1024 * 1024; // 5 MB
 
@@ -89,6 +90,47 @@ public class CvController(AppDbContext db, CvTextService cvText, IWebHostEnviron
         return Ok(list);
     }
 
+    /// <summary>Analyze my CV with AI</summary>
+    /// <param name="id">CV id</param>
+    /// <param name="lang">Language of the explanations: az, en or ru</param>
+    /// <param name="force">Run the analysis again even if it already exists</param>
+    /// <param name="ct"></param>
+    [HttpPost("{id:guid}/analyze")]
+    [ProducesResponseType<CvAnalysisResult>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status502BadGateway)]
+    public async Task<ActionResult<CvAnalysisResult>> Analyze(
+        Guid id, [FromQuery] string lang = "az", [FromQuery] bool force = false, CancellationToken ct = default)
+    {
+        var cv = await db.CvDocuments.FirstOrDefaultAsync(c => c.Id == id && c.UserId == UserId, ct);
+        if (cv is null) return NotFound();
+
+        try
+        {
+            var result = await cvAnalysis.AnalyzeAsync(cv, lang, force, ct);
+            return result is null
+                ? StatusCode(StatusCodes.Status502BadGateway, "AI cavab vermədi")
+                : Ok(result);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException)
+        {
+            return StatusCode(StatusCodes.Status502BadGateway,
+                "AI xidməti müvəqqəti əlçatan deyil, bir az sonra yenidən cəhd edin");
+        }
+    }
+
+    /// <summary>Get the saved AI analysis of my CV</summary>
+    [HttpGet("{id:guid}/analysis")]
+    [ProducesResponseType<CvAnalysisResult>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<CvAnalysisResult>> GetAnalysis(Guid id, CancellationToken ct)
+    {
+        var cv = await db.CvDocuments.FirstOrDefaultAsync(c => c.Id == id && c.UserId == UserId, ct);
+        if (cv?.AnalysisJson is null) return NotFound("CV hələ analiz edilməyib");
+
+        return Ok(CvAnalysisService.Deserialize(cv.AnalysisJson));
+    }
+    
     /// <summary>Delete my CV (file and data)</summary>
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken ct)

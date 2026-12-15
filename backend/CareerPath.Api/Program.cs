@@ -44,6 +44,7 @@ builder.Services.AddAuthorization();
 // Наши сервисы
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<CvTextService>();
+builder.Services.AddScoped<CvAnalysisService>();
 
 builder.Services.AddHttpClient<GeminiService>(client =>
 {
