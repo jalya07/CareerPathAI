@@ -47,7 +47,11 @@ export default function Dashboard() {
 
     const readinessHint = !overview?.targetProfession
         ? t('dashboard.readinessHintTarget')
-        : completion < 100 ? t('dashboard.readinessHintProfile') : t('dashboard.readinessHintGood');
+        : completion < 100
+            ? t('dashboard.readinessHintProfile')
+            : (target?.matchPercent ?? 0) < 60
+                ? t('dashboard.readinessHintGaps')
+                : t('dashboard.readinessHintGood');
 
     // Следующие шаги зависят от реального состояния пользователя
     const steps = [];

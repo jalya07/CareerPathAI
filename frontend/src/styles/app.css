@@ -60,7 +60,7 @@
 
 .list-item { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--border); color: var(--text); font-weight: 400; }
 .card-head + .list-item { border-top: 0; }
-.list-item > div { flex: 1; min-width: 0; }
+.list-item > .thumb { flex: none; }
 .list-item b { display: block; font-size: 12px; margin-bottom: 2px; }
 .list-item .arrow { color: var(--muted); }
 .dot { width: 24px; height: 24px; border-radius: 50%; background: var(--primary); flex: none; }
