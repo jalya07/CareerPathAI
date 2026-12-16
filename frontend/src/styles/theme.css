@@ -79,3 +79,23 @@ button, input, select, textarea { font-family: inherit; }
 .pill button.on { background: var(--primary); color: #fff; }
 
 .page-loading { min-height: 100vh; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+
+/* Автозаполнение браузера в цветах темы */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+    -webkit-text-fill-color: var(--text);
+    caret-color: var(--text);
+    transition: background-color 9999s;
+}
+
+.password-wrap { position: relative; }
+.password-wrap .input { padding-right: 48px; }
+.eye {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: 36px; height: 36px; border: 0; border-radius: 8px;
+    background: transparent; color: var(--muted); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+}
+.eye:hover { color: var(--text); }

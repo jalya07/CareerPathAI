@@ -22,15 +22,26 @@ api.interceptors.response.use(
 );
 
 /** Достаёт понятное сообщение об ошибке из ответа API */
-export function getErrorMessage(error, fallback) {
-    const data = error.response?.data;
-    if (data?.message) return data.message;
-    if (data?.errors) {
-        const first = Object.values(data.errors).flat()[0];
-        if (first) return typeof first === 'string' ? first : first.description;
-    }
-    if (Array.isArray(data) && data[0]?.description) return data[0].description;
-    return fallback;
+/**
+ * Понятное сообщение об ошибке на языке интерфейса.
+ * overrides — свои тексты для конкретного статуса, например { 400: t('...') }
+ */
+export function getErrorMessage(error, t, overrides = {}) {
+    if (!error.response) return t('errors.network');
+
+    const { status, data } = error.response;
+    if (overrides[status]) return overrides[status];
+
+    const raw = JSON.stringify(data ?? '');
+    if (raw.includes('Duplicate')) return t('errors.emailTaken');
+    if (status === 409) return t('errors.emailTaken');
+
+    if (status === 401) return t('errors.invalidCredentials');
+    if (status === 413) return t('errors.fileTooLarge');
+    if (status === 502) return t('errors.aiUnavailable');
+    if (status === 400) return t('errors.validation');
+    if (status >= 500) return t('errors.server');
+    return t('errors.generic');
 }
 
 export default api;

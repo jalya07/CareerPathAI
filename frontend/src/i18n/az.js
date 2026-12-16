@@ -1,5 +1,15 @@
 export default {
     common: { light: 'Açıq', dark: 'Tünd', loading: 'Yüklənir…', logout: 'Çıxış' },
+    errors: {
+        network: 'Serverə qoşulmaq mümkün olmadı. İnterneti yoxlayın.',
+        invalidCredentials: 'E-poçt və ya şifrə yanlışdır',
+        emailTaken: 'Bu e-poçt artıq qeydiyyatdan keçib',
+        validation: 'Daxil etdiyiniz məlumatları yoxlayın',
+        fileTooLarge: 'Fayl çox böyükdür (maks. 5 MB)',
+        aiUnavailable: 'AI xidməti müvəqqəti əlçatan deyil. Bir az sonra yenidən cəhd edin.',
+        server: 'Serverdə xəta baş verdi. Bir az sonra yenidən cəhd edin.',
+        generic: 'Xəta baş verdi. Yenidən cəhd edin.'
+    },
     auth: {
         welcomeTitle: 'Yenidən xoş gəldin',
         welcomeText: 'Karyera yoluna qaldığın yerdən davam et.',

@@ -1,5 +1,15 @@
 export default {
     common: { light: 'Light', dark: 'Dark', loading: 'Loading…', logout: 'Log out' },
+    errors: {
+        network: 'Could not connect to the server. Check your internet connection.',
+        invalidCredentials: 'Incorrect email or password',
+        emailTaken: 'This email is already registered',
+        validation: 'Please check the data you entered',
+        fileTooLarge: 'The file is too large (max 5 MB)',
+        aiUnavailable: 'The AI service is temporarily unavailable. Please try again later.',
+        server: 'Server error. Please try again later.',
+        generic: 'Something went wrong. Please try again.'
+    },
     auth: {
         welcomeTitle: 'Welcome back',
         welcomeText: 'Continue your career journey where you left off.',
