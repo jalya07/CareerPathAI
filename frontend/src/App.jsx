@@ -9,6 +9,7 @@ import Profile from './pages/Profile.jsx';
 import Learning from './pages/Learning.jsx';
 import Experience from './pages/Experience.jsx';
 import Interview from './pages/Interview.jsx';
+import Portfolio from './pages/Portfolio.jsx';
 
 export default function App() {
     return (
@@ -22,7 +23,7 @@ export default function App() {
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/learning" element={<Learning />} />
                     <Route path="/experience" element={<Experience />} />
-                    <Route path="/portfolio" element={<ComingSoon titleKey="nav.portfolio" />} />
+                    <Route path="/portfolio" element={<Portfolio />} />
                     <Route path="/interview" element={<Interview />} />
                 </Route>
 
