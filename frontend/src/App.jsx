@@ -5,6 +5,7 @@ import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
+import Profile from './pages/Profile.jsx';
 
 export default function App() {
     return (
@@ -15,7 +16,7 @@ export default function App() {
 
                 <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
                     <Route path="/dashboard" element={<Dashboard />} />
-                    <Route path="/profile" element={<ComingSoon titleKey="nav.profile" />} />
+                    <Route path="/profile" element={<Profile />} />
                     <Route path="/learning" element={<ComingSoon titleKey="nav.learning" />} />
                     <Route path="/experience" element={<ComingSoon titleKey="nav.experience" />} />
                     <Route path="/portfolio" element={<ComingSoon titleKey="nav.portfolio" />} />
