@@ -46,6 +46,7 @@ builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<CvTextService>();
 builder.Services.AddScoped<CvAnalysisService>();
 builder.Services.AddScoped<ProfessionService>();
+builder.Services.AddScoped<InterviewService>();
 
 builder.Services.AddHttpClient<GeminiService>(client =>
 {

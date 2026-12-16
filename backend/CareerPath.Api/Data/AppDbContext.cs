@@ -16,10 +16,18 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<Opportunity> Opportunities => Set<Opportunity>();
     public DbSet<OpportunitySkill> OpportunitySkills => Set<OpportunitySkill>();
     public DbSet<CvDocument> CvDocuments => Set<CvDocument>();
+    public DbSet<InterviewAttempt> InterviewAttempts => Set<InterviewAttempt>();
+    
 
     protected override void OnModelCreating(ModelBuilder b)
     {
         base.OnModelCreating(b); // обязательно: создаёт таблицы Identity
+        b.Entity<InterviewAttempt>(e =>
+        {
+            e.HasOne(a => a.User).WithMany().HasForeignKey(a => a.UserId).OnDelete(DeleteBehavior.Cascade);
+            e.HasIndex(a => a.UserId);
+            e.Property(a => a.Profession).HasMaxLength(150);
+        });
 
         b.Entity<Skill>().HasIndex(s => s.Name).IsUnique();
         b.Entity<Profession>().HasIndex(p => p.Name).IsUnique();
