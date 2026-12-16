@@ -50,12 +50,14 @@ public class PortfolioService(GeminiService gemini, AppDbContext db)
             ? "unknown"
             : string.Join(", ", skills.Select(s => $"{s.Name} ({s.Level})"));
 
+        var language = LanguageName(lang);
         var prompt = $"""
-            Profession: {profession}
-            Candidate skills with levels 0-100: {skillsText}
-            Number of projects: {count}
-            Language: {LanguageName(lang)}
-            """;
+                      RESPONSE LANGUAGE: {language}. Write every text field in {language},
+                      even though the profession and skill names are in English.
+                      Profession: {profession}
+                      Candidate skills with levels 0-100: {skillsText}
+                      Number of projects: {count}
+                      """;
 
         var result = await gemini.GenerateAsync<AiProjects>(SystemPrompt, prompt, ct);
         return new PortfolioResponse(profession, result?.Projects?.Take(count).ToList() ?? []);

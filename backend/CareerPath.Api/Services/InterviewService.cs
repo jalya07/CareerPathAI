@@ -47,12 +47,14 @@ public class InterviewService(GeminiService gemini, AppDbContext db)
             ? "unknown"
             : string.Join(", ", skills.Select(s => $"{s.Name} ({s.Level})"));
 
+        var language = LanguageName(lang);
         var prompt = $"""
-            Profession: {profession}
-            Candidate skills with levels 0-100: {skillsText}
-            Number of questions: {count}
-            Language: {LanguageName(lang)}
-            """;
+                      RESPONSE LANGUAGE: {language}. Write every "question" and "tip" in {language},
+                      even though the profession and skill names are in English.
+                      Profession: {profession}
+                      Candidate skills with levels 0-100: {skillsText}
+                      Number of questions: {count}
+                      """;
 
         var result = await gemini.GenerateAsync<AiQuestions>(QuestionsPrompt, prompt, ct);
         return new InterviewQuestionsResponse(profession, result?.Questions?.Take(count).ToList() ?? []);
@@ -60,14 +62,16 @@ public class InterviewService(GeminiService gemini, AppDbContext db)
 
     public async Task<AnswerEvaluation> EvaluateAsync(string userId, EvaluateAnswerRequest req, CancellationToken ct)
     {
+        var language = LanguageName(req.Lang);
         var prompt = $"""
-            Profession: {req.Profession}
-            Language: {LanguageName(req.Lang)}
-            Question: {req.Question}
-            <candidate_answer>
-            {req.Answer}
-            </candidate_answer>
-            """;
+                      RESPONSE LANGUAGE: {language}. Write "feedback", "strengths", "improvements" and "sampleAnswer" in {language},
+                      even if the question or the answer is in another language.
+                      Profession: {req.Profession}
+                      Question: {req.Question}
+                      <candidate_answer>
+                      {req.Answer}
+                      </candidate_answer>
+                      """;
 
         var evaluation = await gemini.GenerateAsync<AnswerEvaluation>(EvaluatePrompt, prompt, ct)
                          ?? throw new JsonException("Empty AI response");

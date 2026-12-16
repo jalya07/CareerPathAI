@@ -1,0 +1,30 @@
+.iv-setup { display: flex; flex-direction: column; gap: 14px; }
+.iv-card { display: flex; flex-direction: column; gap: 12px; }
+.iv-question { font-size: 20px; line-height: 1.4; }
+.answer-box { height: auto; min-height: 180px; padding: 14px; line-height: 1.6; resize: vertical; }
+.iv-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.iv-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn.rec { color: var(--danger); border-color: var(--danger); animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .55; } }
+.sample summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--primary); margin-top: 12px; }
+.sample p { font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+/* общие блоки (на случай, если страница открыта первой) */
+.ring.lg { width: 84px; height: 84px; }
+.ring.lg span { width: 66px; height: 66px; font-size: 15px; }
+.cv-score { display: flex; gap: 16px; align-items: center; }
+.sub-title { margin: 14px 0 8px; font-size: 13px; }
+.check-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.5; }
+.check-list li { position: relative; padding-left: 20px; }
+.check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 700; }
+.check-list.warn li::before { content: "→"; color: var(--primary); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags .tag { margin: 0; }
+.tag.soft { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+.thumb.sm { width: 40px; height: 40px; border-radius: 10px; font-size: 13px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tb { padding: 7px 14px; border-radius: 10px; cursor: pointer; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 500; color: var(--muted); }
+.tb.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.link-btn { align-self: flex-start; padding: 6px 0; border: 0; background: none; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
+.link-btn:hover { color: var(--text); }
+.actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
