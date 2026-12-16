@@ -20,7 +20,7 @@ export default function Sidebar({ open, onClose }) {
         <>
             <div className={`sb-backdrop ${open ? 'show' : ''}`} onClick={onClose} />
             <aside className={`sidebar ${open ? 'open' : ''}`}>
-                <div className="logo sidebar-logo"><i />CareerPath AI</div>
+                <span className="logo-mark"><img src="/logo.png" alt="" /></span>
                 <nav>
                     {ITEMS.map((item) => (
                         <NavLink key={item.to} to={item.to} onClick={onClose}

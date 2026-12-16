@@ -68,7 +68,11 @@ button, input, select, textarea { font-family: inherit; }
 .muted { color: var(--muted); }
 
 .logo { display: flex; gap: 9px; align-items: center; font-weight: 700; font-size: 18px; color: var(--text); }
-.logo i { width: 22px; height: 22px; border-radius: 6px; background: var(--primary); transform: rotate(45deg); }
+.logo-mark {
+    width: 36px; height: 36px; flex: none; border-radius: 10px;
+    background: #F3EEFF; display: grid; place-items: center;
+}
+.logo-mark img { width: 30px; height: 30px; display: block; }
 
 .controls { display: flex; gap: 12px; align-items: center; }
 .pill { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
