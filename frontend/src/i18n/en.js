@@ -167,4 +167,20 @@ export default {
         weeks: '{{count}} weeks',
         totalEstimate: 'Whole course ≈ {{total}} AZN'
     },
+    experience: {
+        title: 'Get Real Experience',
+        subtitle: 'Internships, projects and volunteering matched to your profile',
+        bestTitle: 'Apply here first',
+        bestReady: 'You have all the required skills. You are ready to apply!',
+        bestMissing: 'To boost your chances, learn: {{skills}}',
+        tab_all: 'All', tab_Internship: 'Internships', tab_Project: 'Projects', tab_Volunteering: 'Volunteering',
+        type_Internship: 'Internship', type_Job: 'Job', type_Project: 'Project', type_Volunteering: 'Volunteering',
+        remoteOnly: 'Remote only',
+        paid: 'Paid', unpaid: 'Unpaid',
+        deadline: 'Deadline: {{date}}',
+        learnSkill: 'Find a course for this skill',
+        apply: 'Apply',
+        empty: 'No opportunities match these filters.',
+        note: 'Most programs run every year. Check the next intake date on the official page and start preparing now.'
+    },
 };

@@ -37,7 +37,7 @@ public class OpportunitiesController(AppDbContext db) : ControllerBase
     [HttpGet("recommended")]
     [Authorize]
     public async Task<ActionResult<List<OpportunityMatchDto>>> GetRecommended(
-        [FromQuery] OpportunityType? type, CancellationToken ct)
+        [FromQuery] OpportunityType? type, CancellationToken ct, [FromQuery] int limit = 10)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -63,7 +63,7 @@ public class OpportunitiesController(AppDbContext db) : ControllerBase
             })
             .OrderByDescending(m => m.MatchPercent)
             .ThenBy(m => m.MissingSkills.Count)
-            .Take(10)
+            .Take(Math.Clamp(limit, 1, 50))
             .ToList();
 
         return Ok(result);

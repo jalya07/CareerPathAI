@@ -166,4 +166,20 @@ export default {
         weeks: '{{count}} həftə',
         totalEstimate: 'Bütün kurs təxminən {{total}} AZN'
     },
+    experience: {
+        title: 'Real təcrübə qazan',
+        subtitle: 'Profilinə uyğun təcrübə proqramları, layihələr və könüllülük',
+        bestTitle: 'İlk növbədə bura müraciət et',
+        bestReady: 'Bütün tələb olunan bacarıqlar səndə var. Müraciət etməyə hazırsan!',
+        bestMissing: 'Şansını artırmaq üçün öyrən: {{skills}}',
+        tab_all: 'Hamısı', tab_Internship: 'Təcrübə proqramları', tab_Project: 'Layihələr', tab_Volunteering: 'Könüllülük',
+        type_Internship: 'Təcrübə', type_Job: 'İş', type_Project: 'Layihə', type_Volunteering: 'Könüllülük',
+        remoteOnly: 'Yalnız onlayn',
+        paid: 'Ödənişli', unpaid: 'Ödənişsiz',
+        deadline: 'Son tarix: {{date}}',
+        learnSkill: 'Bu bacarıq üçün kurs tap',
+        apply: 'Müraciət et',
+        empty: 'Bu filtrlərə uyğun imkan tapılmadı.',
+        note: 'Proqramların çoxu hər il keçirilir. Rəsmi səhifədə növbəti qəbulun tarixini yoxla və hazırlığa indidən başla.'
+    },
 };

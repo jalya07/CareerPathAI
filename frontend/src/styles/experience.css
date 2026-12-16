@@ -1,0 +1,49 @@
+.opp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.opp-card { display: flex; flex-direction: column; gap: 8px; }
+.opp-pic {
+    height: 80px; padding: 12px; border-radius: 12px; color: #fff; font-weight: 700; font-size: 22px;
+    background: linear-gradient(135deg, var(--primary), var(--soft));
+    display: flex; justify-content: space-between; align-items: flex-start;
+}
+.opp-pic .tag { margin: 0; background: rgba(255, 255, 255, .2); color: #fff; font-size: 10px; }
+.opp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.opp-head b { font-size: 14px; line-height: 1.35; }
+.opp-head .tag { flex: none; margin: 0; }
+.opp-desc {
+    margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.opp-card .bar { margin: 2px 0; }
+.opp-apply { margin-top: auto; align-self: flex-start; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags .tag { margin: 0; }
+.tag.soft { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+a.tag.soft:hover { color: var(--text); border-color: var(--primary); }
+.ok-tag { background: color-mix(in srgb, var(--success) 20%, transparent); color: var(--success); }
+
+.best-card {
+    display: flex; gap: 16px; align-items: center;
+    background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 25%, var(--surface)), var(--surface));
+}
+.best-card > div { flex: 1; min-width: 0; }
+.best-card > .ring { flex: none; }
+.best-card .ring { width: 64px; height: 64px; }
+.best-card .ring span { width: 50px; height: 50px; }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tb {
+    padding: 7px 14px; border-radius: 10px; cursor: pointer;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 500; color: var(--muted);
+}
+.tb:hover { color: var(--text); }
+.tb.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.filters { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); cursor: pointer; }
+.check input { accent-color: var(--primary); width: 16px; height: 16px; }
+
+@media (max-width: 900px) {
+    .opp-grid { grid-template-columns: 1fr; }
+    .best-card { flex-direction: column; align-items: flex-start; }
+}
