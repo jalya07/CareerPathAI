@@ -1,5 +1,8 @@
 export default {
-    common: { light: 'Светлая', dark: 'Тёмная', loading: 'Загрузка…', logout: 'Выйти',comingSoon: 'Скоро', seeAll: 'Все',cancel: 'Отмена', },
+    common: {
+        light: 'Светлая', dark: 'Тёмная', loading: 'Загрузка…', logout: 'Выйти',
+        comingSoon: 'Скоро', seeAll: 'Все', cancel: 'Отмена'
+    },
     errors: {
         network: 'Не удалось подключиться к серверу. Проверьте интернет.',
         invalidCredentials: 'Неверный e-mail или пароль',
@@ -27,6 +30,8 @@ export default {
         password: 'Пароль',
         confirmPassword: 'Повторите пароль',
         passwordHint: 'Минимум 8 символов',
+        showPassword: 'Показать пароль',
+        hidePassword: 'Скрыть пароль',
         signInButton: 'Войти',
         signUpButton: 'Создать аккаунт',
         noAccount: 'Нет аккаунта?',
@@ -34,8 +39,7 @@ export default {
         haveAccount: 'Уже есть аккаунт?',
         signInLink: 'Войти',
         passwordsMismatch: 'Пароли не совпадают',
-        passwordShort: 'Пароль должен быть не короче 8 символов',
-        errorGeneric: 'Произошла ошибка. Попробуйте ещё раз.'
+        passwordShort: 'Пароль должен быть не короче 8 символов'
     },
     nav: {
         dashboard: 'Главная', profile: 'Мой профиль', learning: 'Обучение',
@@ -131,6 +135,7 @@ export default {
         improvements: 'Что улучшить',
         skillsFound: 'Найдено навыков: {{count}}',
         uploadNew: 'Загрузить новое CV',
-        reanalyze: 'Проанализировать на этом языке'
-    },
+        reanalyze: 'Проанализировать заново',
+        translating: 'AI готовит анализ на выбранном языке…'
+    }
 };

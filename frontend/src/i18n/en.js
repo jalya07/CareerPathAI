@@ -34,8 +34,10 @@ export default {
         haveAccount: 'Already have an account?',
         signInLink: 'Sign in',
         passwordsMismatch: 'Passwords do not match',
-        passwordShort: 'Password must be at least 8 characters',
-        errorGeneric: 'Something went wrong. Please try again.'
+        passwordShort: 'Password must be at least 8 characters', 
+        showPassword: 'Show password',
+        hidePassword: 'Hide password'
+        
     },
     nav: {
         dashboard: 'Dashboard', profile: 'My Profile', learning: 'Learning',
@@ -49,6 +51,7 @@ export default {
         readinessTitle: 'Career Readiness',
         readinessHintTarget: 'Choose a target profession so we can measure your readiness.',
         readinessHintProfile: 'Complete your profile to get more accurate recommendations.',
+        readinessHintGaps: 'Your profile is ready. Now learn the skills your profession still needs.',
         readinessHintGood: 'Great progress! Keep closing your skill gaps.',
         details: 'View details',
         targetTitle: 'Target profession',
@@ -130,6 +133,7 @@ export default {
         improvements: 'What to improve',
         skillsFound: 'Skills found: {{count}}',
         uploadNew: 'Upload new CV',
-        reanalyze: 'Re-analyse in this language'
+        reanalyze: 'Analyse again',
+        translating: 'AI is preparing the analysis in your language…'
     },
 };

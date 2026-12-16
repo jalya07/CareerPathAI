@@ -35,7 +35,8 @@ export default {
         signInLink: 'Daxil ol',
         passwordsMismatch: 'Şifrələr eyni deyil',
         passwordShort: 'Şifrə ən azı 8 simvol olmalıdır',
-        errorGeneric: 'Xəta baş verdi. Yenidən cəhd edin.'
+        showPassword: 'Şifrəni göstər',
+        hidePassword: 'Şifrəni gizlət'
     },
     nav: {
         dashboard: 'Ana səhifə', profile: 'Profilim', learning: 'Təhsil',
@@ -49,6 +50,7 @@ export default {
         readinessTitle: 'Karyera hazırlığı',
         readinessHintTarget: 'Hədəf peşəni seç ki, hazırlığını dəqiq hesablayaq.',
         readinessHintProfile: 'Profilini tamamla ki, tövsiyələr daha dəqiq olsun.',
+        readinessHintGaps: 'Profilin hazırdır. İndi peşə üçün çatışmayan bacarıqları öyrən.',
         readinessHintGood: 'Əla gedirsən! Bacarıq boşluqlarını bağlamağa davam et.',
         details: 'Ətraflı',
         targetTitle: 'Hədəf peşə',
@@ -130,6 +132,7 @@ export default {
         improvements: 'Nəyi yaxşılaşdırmaq olar',
         skillsFound: 'Tapılan bacarıqlar: {{count}}',
         uploadNew: 'Yeni CV yüklə',
-        reanalyze: 'Bu dildə yenidən təhlil et'
+        reanalyze: 'Yenidən təhlil et',
+        translating: 'AI təhlili seçilmiş dildə hazırlayır…'
     }
 };

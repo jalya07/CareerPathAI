@@ -48,7 +48,11 @@ export default function Profile() {
         let cancelled = false;
         setTranslating(true);
         api.post(`/cv/${cv.id}/analyze`, null, { params: { lang: i18n.language } })
-            .then(({ data }) => { if (!cancelled) setAnalysis(data); })
+            .then(async ({ data }) => {
+                if (cancelled) return;
+                setAnalysis(data);
+                await loadOverview();   // навыки и совпадения тоже обновляются
+            })
             .catch((err) => { if (!cancelled) setError(getErrorMessage(err, t)); })
             .finally(() => { if (!cancelled) setTranslating(false); });
         return () => { cancelled = true; };

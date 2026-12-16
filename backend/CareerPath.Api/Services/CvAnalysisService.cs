@@ -38,6 +38,8 @@ public class CvAnalysisService(AppDbContext db, GeminiService gemini)
 
         var result = await gemini.GenerateAsync<CvAnalysisResult>(
             BuildSystemPrompt(Languages[lang]),
+            $"RESPONSE LANGUAGE: {Languages[lang]}. Write every text field in {Languages[lang]}, " +
+            $"even though the CV may be written in another language.\n\n" +
             $"KNOWN SKILL NAMES: {string.Join(", ", knownSkills)}\n\nCV TEXT:\n\"\"\"\n{cv.ExtractedText}\n\"\"\"",
             ct);
 
