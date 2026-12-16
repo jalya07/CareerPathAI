@@ -1,0 +1,31 @@
+export default {
+    common: { light: 'Açıq', dark: 'Tünd', loading: 'Yüklənir…', logout: 'Çıxış' },
+    auth: {
+        welcomeTitle: 'Yenidən xoş gəldin',
+        welcomeText: 'Karyera yoluna qaldığın yerdən davam et.',
+        joinTitle: 'Karyerana bu gün başla',
+        joinText: 'CV-ni yüklə, AI bacarıqlarını təhlil etsin və sənə uyğun yolu göstərsin.',
+        feature1: 'AI ilə CV təhlili və bacarıq xəritəsi',
+        feature2: 'Kurslar, təcrübə proqramları və iş elanları',
+        feature3: 'AI ilə müsahibəyə hazırlıq',
+        signInTitle: 'Daxil ol',
+        signInText: 'E-poçt və şifrənlə daxil ol.',
+        signUpTitle: 'Hesab yarat',
+        signUpText: 'Bir dəqiqədən az vaxt aparır.',
+        fullName: 'Ad və soyad',
+        email: 'E-poçt',
+        password: 'Şifrə',
+        confirmPassword: 'Şifrəni təkrarla',
+        passwordHint: 'Ən azı 8 simvol',
+        signInButton: 'Daxil ol',
+        signUpButton: 'Hesab yarat',
+        noAccount: 'Hesabın yoxdur?',
+        createAccount: 'Qeydiyyatdan keç',
+        haveAccount: 'Artıq hesabın var?',
+        signInLink: 'Daxil ol',
+        passwordsMismatch: 'Şifrələr eyni deyil',
+        passwordShort: 'Şifrə ən azı 8 simvol olmalıdır',
+        errorGeneric: 'Xəta baş verdi. Yenidən cəhd edin.'
+    },
+    dashboard: { hello: 'Salam, {{name}}!', subtitle: 'Karyera yolun burada başlayır.' }
+};

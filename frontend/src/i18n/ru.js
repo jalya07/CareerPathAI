@@ -1,0 +1,31 @@
+export default {
+    common: { light: 'Светлая', dark: 'Тёмная', loading: 'Загрузка…', logout: 'Выйти' },
+    auth: {
+        welcomeTitle: 'С возвращением',
+        welcomeText: 'Продолжите свой карьерный путь с того места, где остановились.',
+        joinTitle: 'Начните карьеру сегодня',
+        joinText: 'Загрузите CV — AI проанализирует навыки и покажет подходящий путь.',
+        feature1: 'AI-анализ CV и карта навыков',
+        feature2: 'Курсы, стажировки и вакансии',
+        feature3: 'Подготовка к собеседованию с AI',
+        signInTitle: 'Вход',
+        signInText: 'Войдите с помощью e-mail и пароля.',
+        signUpTitle: 'Регистрация',
+        signUpText: 'Это займёт меньше минуты.',
+        fullName: 'Имя и фамилия',
+        email: 'E-mail',
+        password: 'Пароль',
+        confirmPassword: 'Повторите пароль',
+        passwordHint: 'Минимум 8 символов',
+        signInButton: 'Войти',
+        signUpButton: 'Создать аккаунт',
+        noAccount: 'Нет аккаунта?',
+        createAccount: 'Зарегистрироваться',
+        haveAccount: 'Уже есть аккаунт?',
+        signInLink: 'Войти',
+        passwordsMismatch: 'Пароли не совпадают',
+        passwordShort: 'Пароль должен быть не короче 8 символов',
+        errorGeneric: 'Произошла ошибка. Попробуйте ещё раз.'
+    },
+    dashboard: { hello: 'Привет, {{name}}!', subtitle: 'Ваш карьерный путь начинается здесь.' }
+};

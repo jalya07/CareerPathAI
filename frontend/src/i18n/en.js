@@ -1,0 +1,31 @@
+export default {
+    common: { light: 'Light', dark: 'Dark', loading: 'Loading…', logout: 'Log out' },
+    auth: {
+        welcomeTitle: 'Welcome back',
+        welcomeText: 'Continue your career journey where you left off.',
+        joinTitle: 'Start your career today',
+        joinText: 'Upload your CV, let AI analyse your skills and show the path that fits you.',
+        feature1: 'AI CV analysis and skill map',
+        feature2: 'Courses, internships and jobs',
+        feature3: 'Interview practice with AI',
+        signInTitle: 'Sign in',
+        signInText: 'Use your email and password.',
+        signUpTitle: 'Create account',
+        signUpText: 'It takes less than a minute.',
+        fullName: 'Full name',
+        email: 'Email',
+        password: 'Password',
+        confirmPassword: 'Repeat password',
+        passwordHint: 'At least 8 characters',
+        signInButton: 'Sign in',
+        signUpButton: 'Create account',
+        noAccount: 'New here?',
+        createAccount: 'Create account',
+        haveAccount: 'Already have an account?',
+        signInLink: 'Sign in',
+        passwordsMismatch: 'Passwords do not match',
+        passwordShort: 'Password must be at least 8 characters',
+        errorGeneric: 'Something went wrong. Please try again.'
+    },
+    dashboard: { hello: 'Hello, {{name}}!', subtitle: 'Your career journey starts here.' }
+};
