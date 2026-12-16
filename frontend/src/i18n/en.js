@@ -1,5 +1,5 @@
 export default {
-    common: { light: 'Light', dark: 'Dark', loading: 'Loading…', logout: 'Log out' },
+    common: { light: 'Light', dark: 'Dark', loading: 'Loading…', logout: 'Log out', comingSoon: 'Coming soon', seeAll: 'See all'},
     errors: {
         network: 'Could not connect to the server. Check your internet connection.',
         invalidCredentials: 'Incorrect email or password',
@@ -37,5 +37,49 @@ export default {
         passwordShort: 'Password must be at least 8 characters',
         errorGeneric: 'Something went wrong. Please try again.'
     },
-    dashboard: { hello: 'Hello, {{name}}!', subtitle: 'Your career journey starts here.' }
+    nav: {
+        dashboard: 'Dashboard', profile: 'My Profile', learning: 'Learning',
+        experience: 'Experience Hub', portfolio: 'Portfolio', interview: 'Interview Coach'
+    },
+    dashboard: {
+        greetingMorning: 'Good morning, {{name}}!',
+        greetingAfternoon: 'Good afternoon, {{name}}!',
+        greetingEvening: 'Good evening, {{name}}!',
+        subtitle: 'Your career journey starts here.',
+        readinessTitle: 'Career Readiness',
+        readinessHintTarget: 'Choose a target profession so we can measure your readiness.',
+        readinessHintProfile: 'Complete your profile to get more accurate recommendations.',
+        readinessHintGood: 'Great progress! Keep closing your skill gaps.',
+        details: 'View details',
+        targetTitle: 'Target profession',
+        targetMatch: '{{percent}}% match',
+        gapsCount: 'skills to improve: {{count}}',
+        noTarget: 'No target profession yet.',
+        chooseTarget: 'Choose a profession',
+        nextSteps: 'Your Next Steps',
+        stepTarget: 'Choose your target profession',
+        stepTargetText: 'AI will compare your skills with this profession.',
+        stepCv: 'Upload and analyse your CV',
+        stepCvText: 'AI will find your skills automatically.',
+        stepLearn: 'Learn {{skill}}',
+        stepLearnText: 'Current level {{current}}, required {{required}}.',
+        stepInterview: 'Practice an interview',
+        stepInterviewText: 'AI will ask questions and score your answers.',
+        stepApply: 'Apply for an internship',
+        stepApplyText: '{{count}} matching opportunities found.',
+        stepPortfolio: 'Build a portfolio project',
+        stepPortfolioText: 'AI will suggest a real project for your profession.',
+        recommended: 'Recommended for You',
+        matchTag: '{{percent}}% match',
+        apply: 'Apply',
+        remote: 'Remote',
+        noRecommendations: 'Upload your CV so we can find opportunities for you.',
+        progress: 'Your Progress',
+        statSkills: 'Skills',
+        statAnswers: 'Interview answers',
+        statScore: 'Avg. score',
+        statMatches: 'Matches',
+        bannerTitle: 'Prepare for your next interview with AI Interview Coach',
+        bannerButton: 'Start practice →'
+    }
 };

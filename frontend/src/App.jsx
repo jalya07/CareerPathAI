@@ -1,18 +1,29 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { GuestRoute, ProtectedRoute } from './components/RouteGuards.jsx';
+import AppLayout from './components/AppLayout.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import ComingSoon from './pages/ComingSoon.jsx';
 
 export default function App() {
-  return (
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<GuestRoute><Login /></GuestRoute>} />
-          <Route path="/register" element={<GuestRoute><Register /></GuestRoute>} />
-          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
-        </Routes>
-      </BrowserRouter>
-  );
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/login" element={<GuestRoute><Login /></GuestRoute>} />
+                <Route path="/register" element={<GuestRoute><Register /></GuestRoute>} />
+
+                <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
+                    <Route path="/dashboard" element={<Dashboard />} />
+                    <Route path="/profile" element={<ComingSoon titleKey="nav.profile" />} />
+                    <Route path="/learning" element={<ComingSoon titleKey="nav.learning" />} />
+                    <Route path="/experience" element={<ComingSoon titleKey="nav.experience" />} />
+                    <Route path="/portfolio" element={<ComingSoon titleKey="nav.portfolio" />} />
+                    <Route path="/interview" element={<ComingSoon titleKey="nav.interview" />} />
+                </Route>
+
+                <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            </Routes>
+        </BrowserRouter>
+    );
 }

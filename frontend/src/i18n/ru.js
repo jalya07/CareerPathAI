@@ -1,5 +1,5 @@
 export default {
-    common: { light: 'Светлая', dark: 'Тёмная', loading: 'Загрузка…', logout: 'Выйти' },
+    common: { light: 'Светлая', dark: 'Тёмная', loading: 'Загрузка…', logout: 'Выйти',comingSoon: 'Скоро', seeAll: 'Все', },
     errors: {
         network: 'Не удалось подключиться к серверу. Проверьте интернет.',
         invalidCredentials: 'Неверный e-mail или пароль',
@@ -37,5 +37,49 @@ export default {
         passwordShort: 'Пароль должен быть не короче 8 символов',
         errorGeneric: 'Произошла ошибка. Попробуйте ещё раз.'
     },
-    dashboard: { hello: 'Привет, {{name}}!', subtitle: 'Ваш карьерный путь начинается здесь.' }
+    nav: {
+        dashboard: 'Главная', profile: 'Мой профиль', learning: 'Обучение',
+        experience: 'Опыт и стажировки', portfolio: 'Портфолио', interview: 'Тренер интервью'
+    },
+    dashboard: {
+        greetingMorning: 'Доброе утро, {{name}}!',
+        greetingAfternoon: 'Добрый день, {{name}}!',
+        greetingEvening: 'Добрый вечер, {{name}}!',
+        subtitle: 'Ваш карьерный путь начинается здесь.',
+        readinessTitle: 'Готовность к карьере',
+        readinessHintTarget: 'Выберите целевую профессию, чтобы мы оценили готовность.',
+        readinessHintProfile: 'Заполните профиль, чтобы рекомендации были точнее.',
+        readinessHintGood: 'Отличный прогресс! Продолжайте закрывать пробелы в навыках.',
+        details: 'Подробнее',
+        targetTitle: 'Целевая профессия',
+        targetMatch: 'Совпадение {{percent}}%',
+        gapsCount: 'навыков для развития: {{count}}',
+        noTarget: 'Целевая профессия пока не выбрана.',
+        chooseTarget: 'Выбрать профессию',
+        nextSteps: 'Следующие шаги',
+        stepTarget: 'Выберите целевую профессию',
+        stepTargetText: 'AI сравнит ваши навыки с этой профессией.',
+        stepCv: 'Загрузите и проанализируйте CV',
+        stepCvText: 'AI автоматически найдёт ваши навыки.',
+        stepLearn: 'Изучите {{skill}}',
+        stepLearnText: 'Сейчас уровень {{current}}, нужно {{required}}.',
+        stepInterview: 'Потренируйте интервью',
+        stepInterviewText: 'AI задаст вопросы и оценит ответы.',
+        stepApply: 'Подайте заявку на стажировку',
+        stepApplyText: 'Найдено подходящих возможностей: {{count}}.',
+        stepPortfolio: 'Сделайте проект для портфолио',
+        stepPortfolioText: 'AI предложит реальный проект под вашу профессию.',
+        recommended: 'Рекомендации для вас',
+        matchTag: 'Совпадение {{percent}}%',
+        apply: 'Подать заявку',
+        remote: 'Онлайн',
+        noRecommendations: 'Загрузите CV, чтобы мы нашли подходящие возможности.',
+        progress: 'Ваш прогресс',
+        statSkills: 'Навыки',
+        statAnswers: 'Ответы на интервью',
+        statScore: 'Средний балл',
+        statMatches: 'Совпадения',
+        bannerTitle: 'Подготовьтесь к следующему интервью с AI-тренером',
+        bannerButton: 'Начать тренировку →'
+    }
 };

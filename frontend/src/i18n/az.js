@@ -1,5 +1,5 @@
 export default {
-    common: { light: 'Açıq', dark: 'Tünd', loading: 'Yüklənir…', logout: 'Çıxış' },
+    common: { light: 'Açıq', dark: 'Tünd', loading: 'Yüklənir…', logout: 'Çıxış', comingSoon: 'Tezliklə', seeAll: 'Hamısı', },
     errors: {
         network: 'Serverə qoşulmaq mümkün olmadı. İnterneti yoxlayın.',
         invalidCredentials: 'E-poçt və ya şifrə yanlışdır',
@@ -37,5 +37,49 @@ export default {
         passwordShort: 'Şifrə ən azı 8 simvol olmalıdır',
         errorGeneric: 'Xəta baş verdi. Yenidən cəhd edin.'
     },
-    dashboard: { hello: 'Salam, {{name}}!', subtitle: 'Karyera yolun burada başlayır.' }
+    nav: {
+        dashboard: 'Ana səhifə', profile: 'Profilim', learning: 'Təhsil',
+        experience: 'Təcrübə mərkəzi', portfolio: 'Portfolio', interview: 'Müsahibə məşqi'
+    },
+    dashboard: {
+        greetingMorning: 'Sabahınız xeyir, {{name}}!',
+        greetingAfternoon: 'Günortanız xeyir, {{name}}!',
+        greetingEvening: 'Axşamınız xeyir, {{name}}!',
+        subtitle: 'Karyera yolun burada başlayır.',
+        readinessTitle: 'Karyera hazırlığı',
+        readinessHintTarget: 'Hədəf peşəni seç ki, hazırlığını dəqiq hesablayaq.',
+        readinessHintProfile: 'Profilini tamamla ki, tövsiyələr daha dəqiq olsun.',
+        readinessHintGood: 'Əla gedirsən! Bacarıq boşluqlarını bağlamağa davam et.',
+        details: 'Ətraflı',
+        targetTitle: 'Hədəf peşə',
+        targetMatch: '{{percent}}% uyğunluq',
+        gapsCount: 'inkişaf etdiriləcək bacarıq: {{count}}',
+        noTarget: 'Hələ hədəf peşə seçilməyib.',
+        chooseTarget: 'Hədəf peşə seç',
+        nextSteps: 'Növbəti addımlar',
+        stepTarget: 'Hədəf peşəni seç',
+        stepTargetText: 'AI bacarıqlarını bu peşə ilə müqayisə edəcək.',
+        stepCv: 'CV-ni yüklə və təhlil et',
+        stepCvText: 'AI bacarıqlarını avtomatik tapacaq.',
+        stepLearn: '{{skill}} öyrən',
+        stepLearnText: 'İndiki səviyyə {{current}}, tələb olunan {{required}}.',
+        stepInterview: 'Müsahibə məşqi et',
+        stepInterviewText: 'AI suallar verəcək və cavablarını qiymətləndirəcək.',
+        stepApply: 'Təcrübə proqramına müraciət et',
+        stepApplyText: '{{count}} uyğun imkan tapıldı.',
+        stepPortfolio: 'Portfolio layihəsi qur',
+        stepPortfolioText: 'AI peşənə uyğun real layihə təklif edəcək.',
+        recommended: 'Sənin üçün tövsiyələr',
+        matchTag: '{{percent}}% uyğun',
+        apply: 'Müraciət et',
+        remote: 'Onlayn',
+        noRecommendations: 'CV-ni yüklə ki, sənə uyğun imkanları tapaq.',
+        progress: 'Sənin irəliləyişin',
+        statSkills: 'Bacarıq',
+        statAnswers: 'Müsahibə cavabı',
+        statScore: 'Orta bal',
+        statMatches: 'Uyğun imkan',
+        bannerTitle: 'Növbəti müsahibənə AI Interview Coach ilə hazırlaş',
+        bannerButton: 'Məşqə başla →'
+    }
 };
