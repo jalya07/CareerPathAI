@@ -11,5 +11,7 @@ public class CvDocument
     public string StoredFileName { get; set; } = string.Empty; // случайное имя на диске
     public string? ExtractedText { get; set; }
     public string? AnalysisJson { get; set; }                  // ответ AI
+    
+    public string? AnalysisLanguage { get; set; }              // az / en / ru
     public DateTime UploadedAt { get; set; } = DateTime.UtcNow;
 }

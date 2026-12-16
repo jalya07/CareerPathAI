@@ -13,10 +13,11 @@ const MAX_SIZE = 5 * 1024 * 1024;
 export default function Profile() {
     const { t, i18n } = useTranslation();
     const [overview, setOverview] = useState(null);
-    const [cv, setCv] = useState(null);           // последний загруженный CV
+    const [cv, setCv] = useState(null);                 // последний загруженный CV
     const [analysis, setAnalysis] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [stage, setStage] = useState(null);     // null | 'upload' | 'analyze' | 'match'
+    const [stage, setStage] = useState(null);           // null | 'upload' | 'analyze' | 'match'
+    const [translating, setTranslating] = useState(false);
     const [fileName, setFileName] = useState('');
     const [showUpload, setShowUpload] = useState(false);
     const [error, setError] = useState('');
@@ -26,17 +27,12 @@ export default function Profile() {
         setOverview(data);
     }, []);
 
-    // Первая загрузка: обзор профиля + последний CV и его анализ
+    // 1. Первая загрузка: обзор профиля и последний CV
     useEffect(() => {
         (async () => {
             try {
                 const [{ data: cvs }] = await Promise.all([api.get('/cv'), loadOverview()]);
-                const latest = cvs[0] ?? null;
-                setCv(latest);
-                if (latest?.isAnalyzed) {
-                    const { data } = await api.get(`/cv/${latest.id}/analysis`);
-                    setAnalysis(data);
-                }
+                setCv(cvs[0] ?? null);
             } catch (err) {
                 setError(getErrorMessage(err, t));
             } finally {
@@ -45,6 +41,19 @@ export default function Profile() {
         })();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    // 2. Анализ на языке сайта: если язык сменился, бэкенд сам сделает анализ заново
+    useEffect(() => {
+        if (!cv?.isAnalyzed || stage) return;
+        let cancelled = false;
+        setTranslating(true);
+        api.post(`/cv/${cv.id}/analyze`, null, { params: { lang: i18n.language } })
+            .then(({ data }) => { if (!cancelled) setAnalysis(data); })
+            .catch((err) => { if (!cancelled) setError(getErrorMessage(err, t)); })
+            .finally(() => { if (!cancelled) setTranslating(false); });
+        return () => { cancelled = true; };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [i18n.language, cv?.id]);
 
     /** Анализ CV + пересчёт совпадений с профессиями */
     const analyze = async (id, force = false) => {
@@ -77,7 +86,7 @@ export default function Profile() {
         }
     };
 
-    // Повторный анализ — например, на другом языке интерфейса
+    /** Повторный анализ того же CV */
     const reanalyze = async () => {
         setError('');
         setFileName(cv.fileName);
@@ -103,7 +112,7 @@ export default function Profile() {
     if (loading) return <div className="empty">{t('common.loading')}</div>;
 
     const busy = stage !== null;
-    const hasResult = cv?.isAnalyzed && analysis && !showUpload;
+    const hasResult = cv?.isAnalyzed && !showUpload;
 
     return (
         <>
@@ -126,9 +135,19 @@ export default function Profile() {
                         <SkillsCard overview={overview} />
                         <MatchesCard matches={overview.topMatches} target={overview.targetProfession} onSet={setTarget} />
                     </div>
+
                     <TargetCard overview={overview} onSet={setTarget} />
-                    <CvResult analysis={analysis} fileName={cv.fileName}
-                              onUploadNew={() => setShowUpload(true)} onReanalyze={reanalyze} />
+
+                    {translating && (
+                        <div className="card center-card">
+                            <span className="spinner" />
+                            <span className="small">{t('profile.translating')}</span>
+                        </div>
+                    )}
+                    {!translating && analysis && (
+                        <CvResult analysis={analysis} fileName={cv.fileName}
+                                  onUploadNew={() => setShowUpload(true)} onReanalyze={reanalyze} />
+                    )}
                 </>
             )}
         </>

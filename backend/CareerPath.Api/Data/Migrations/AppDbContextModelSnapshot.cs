@@ -174,6 +174,9 @@ namespace CareerPath.Api.Data.Migrations
                     b.Property<string>("AnalysisJson")
                         .HasColumnType("text");
 
+                    b.Property<string>("AnalysisLanguage")
+                        .HasColumnType("text");
+
                     b.Property<string>("ExtractedText")
                         .HasColumnType("text");
 
