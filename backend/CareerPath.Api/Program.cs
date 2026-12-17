@@ -52,7 +52,7 @@ builder.Services.AddScoped<PortfolioService>();
 builder.Services.AddHttpClient<GeminiService>(client =>
 {
     client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
-    client.Timeout = TimeSpan.FromSeconds(40);
+    client.Timeout = TimeSpan.FromSeconds(60);
 });
 
 builder.Services.AddControllers();
