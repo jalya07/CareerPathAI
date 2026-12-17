@@ -33,6 +33,10 @@ export default function Sidebar({ open, onClose }) {
                         </NavLink>
                     ))}
                 </nav>
+                <NavLink to="/help" className="nav-item help-link" onClick={onClose}>
+                    <Icon name="help" />
+                    {t('nav.help')}
+                </NavLink>
                 <button type="button" className="nav-item logout" onClick={logout}>
                     <Icon name="logout" />
                     {t('common.logout')}

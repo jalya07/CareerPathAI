@@ -39,11 +39,13 @@ export default {
         haveAccount: 'Уже есть аккаунт?',
         signInLink: 'Войти',
         passwordsMismatch: 'Пароли не совпадают',
-        passwordShort: 'Пароль должен быть не короче 8 символов'
+        passwordShort: 'Пароль должен быть не короче 8 символов',
+        needHelp: 'Нужна помощь?',
     },
     nav: {
         dashboard: 'Главная', profile: 'Мой профиль', learning: 'Обучение',
-        experience: 'Опыт и стажировки', portfolio: 'Портфолио', interview: 'Тренер интервью'
+        experience: 'Опыт и стажировки', portfolio: 'Портфолио', interview: 'Тренер интервью',
+        help: 'Помощь',
     },
     dashboard: {
         greetingMorning: 'Доброе утро, {{name}}!',

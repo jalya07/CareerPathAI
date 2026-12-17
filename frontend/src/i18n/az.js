@@ -36,11 +36,13 @@ export default {
         passwordsMismatch: 'Şifrələr eyni deyil',
         passwordShort: 'Şifrə ən azı 8 simvol olmalıdır',
         showPassword: 'Şifrəni göstər',
-        hidePassword: 'Şifrəni gizlət'
+        hidePassword: 'Şifrəni gizlət',
+        needHelp: 'Kömək lazımdır?',
     },
     nav: {
         dashboard: 'Ana səhifə', profile: 'Profilim', learning: 'Təhsil',
-        experience: 'Təcrübə mərkəzi', portfolio: 'Portfolio', interview: 'Müsahibə məşqi'
+        experience: 'Təcrübə mərkəzi', portfolio: 'Portfolio', interview: 'Müsahibə məşqi',
+        help: 'Kömək',
     },
     dashboard: {
         greetingMorning: 'Sabahınız xeyir, {{name}}!',

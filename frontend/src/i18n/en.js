@@ -36,12 +36,14 @@ export default {
         passwordsMismatch: 'Passwords do not match',
         passwordShort: 'Password must be at least 8 characters', 
         showPassword: 'Show password',
-        hidePassword: 'Hide password'
+        hidePassword: 'Hide password',
+        needHelp: 'Need help?',
         
     },
     nav: {
         dashboard: 'Dashboard', profile: 'My Profile', learning: 'Learning',
-        experience: 'Experience Hub', portfolio: 'Portfolio', interview: 'Interview Coach'
+        experience: 'Experience Hub', portfolio: 'Portfolio', interview: 'Interview Coach',
+        help: 'Help',
     },
     dashboard: {
         greetingMorning: 'Good morning, {{name}}!',

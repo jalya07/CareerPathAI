@@ -15,7 +15,7 @@
 }
 .nav-item:hover { color: var(--text); }
 .nav-item.on { background: var(--soft); color: var(--text); font-weight: 600; }
-.nav-item.logout { margin-top: auto; }
+.nav-item.help-link { margin-top: auto; }
 
 .main { flex: 1; min-width: 0; position: relative; overflow: hidden; }
 .main-wave { position: absolute; right: -40px; top: -20px; width: 620px; max-width: 80vw; height: 260px; opacity: .9; pointer-events: none; z-index: 0; }

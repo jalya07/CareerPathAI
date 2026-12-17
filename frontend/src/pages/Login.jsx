@@ -56,6 +56,9 @@ export default function Login() {
             <p className="auth-footer">
                 {t('auth.noAccount')} <Link to="/register">{t('auth.createAccount')}</Link>
             </p>
+            <p className="auth-footer" style={{ marginTop: 0 }}>
+                <Link to="/help">{t('auth.needHelp')}</Link>
+            </p>
         </AuthLayout>
     );
 }

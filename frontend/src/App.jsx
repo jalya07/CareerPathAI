@@ -10,6 +10,7 @@ import Learning from './pages/Learning.jsx';
 import Experience from './pages/Experience.jsx';
 import Interview from './pages/Interview.jsx';
 import Portfolio from './pages/Portfolio.jsx';
+import Help from './pages/Help.jsx';
 
 export default function App() {
     return (
@@ -17,6 +18,7 @@ export default function App() {
             <Routes>
                 <Route path="/login" element={<GuestRoute><Login /></GuestRoute>} />
                 <Route path="/register" element={<GuestRoute><Register /></GuestRoute>} />
+                <Route path="/help" element={<Help />} />
 
                 <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
                     <Route path="/dashboard" element={<Dashboard />} />

@@ -1,0 +1,75 @@
+.help { position: relative; min-height: 100vh; overflow-x: hidden; }
+.help-wave { position: absolute; right: -40px; top: -20px; width: 720px; max-width: 90vw; height: 300px; z-index: 0; pointer-events: none; }
+
+.help-header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 14px 32px; border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px);
+}
+.help-header-right { display: flex; gap: 12px; align-items: center; }
+
+.help-nav { position: relative; z-index: 1; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; padding: 14px 32px 0; }
+.help-nav a {
+    padding: 7px 14px; border-radius: 10px; font-size: 12px; font-weight: 500;
+    color: var(--muted); background: var(--surface); border: 1px solid var(--border);
+}
+.help-nav a:hover { color: var(--text); border-color: var(--primary); }
+
+.help-main { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 24px 32px 64px; display: flex; flex-direction: column; gap: 56px; }
+.help-hero { text-align: center; padding: 32px 0 0; }
+.help-hero h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.15; }
+.help-hero p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+.help-section { scroll-margin-top: 90px; }
+.help-section > h2 { margin: 0 0 8px; font-size: 26px; }
+.help-section > .lead { max-width: 720px; margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.step-num { width: 36px; height: 36px; margin-bottom: 12px; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.step-card h3 { margin: 0 0 6px; font-size: 15px; }
+.step-card p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+.video-box {
+    width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
+    background: linear-gradient(135deg, var(--primary), #2E1065); color: #fff;
+    display: grid; place-items: center; text-align: center; font-weight: 600;
+}
+.video-box video { width: 100%; height: 100%; display: block; background: #000; }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tb { padding: 7px 14px; border-radius: 10px; cursor: pointer; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 500; color: var(--muted); }
+.tb.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.install-steps { margin: 16px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.6; }
+
+.faq details { padding: 16px 4px; border-bottom: 1px solid var(--border); }
+.faq details:last-child { border-bottom: 0; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--primary); font-size: 20px; line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+.table-wrap { overflow-x: auto; }
+.cost-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cost-table th, .cost-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.cost-table th { color: var(--muted); font-size: 12px; font-weight: 600; }
+.cost-table tr.total td { font-weight: 700; }
+.cost-table tr.per-user td { color: var(--primary); font-weight: 700; border-bottom: 0; }
+.user-costs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+.user-costs .big { display: block; margin: 6px 0; font-size: 26px; }
+
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.contact-card { display: flex; flex-direction: column; gap: 6px; color: var(--text); font-weight: 400; transition: border-color .15s; }
+.contact-card:hover { border-color: var(--primary); }
+.contact-card b { font-size: 16px; word-break: break-all; }
+.contact-icon { width: 48px; height: 48px; margin-bottom: 6px; border-radius: 14px; background: var(--soft); color: var(--primary); display: grid; place-items: center; }
+
+.help-footer { position: relative; z-index: 1; padding: 24px; text-align: center; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); }
+
+@media (max-width: 700px) {
+    .help-header { padding: 12px 16px; flex-wrap: wrap; }
+    .help-nav { padding: 12px 16px 0; }
+    .help-main { padding: 16px 16px 48px; gap: 40px; }
+    .help-hero h1 { font-size: 30px; }
+}
