@@ -60,8 +60,14 @@ builder.Services.AddOpenApi(options =>
     options.AddDocumentTransformer<BearerSecuritySchemeTransformer>());
 
 // CORS: API принимает запросы только с нашего фронтенда (Vite)
-builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
-    p.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod()));
+// builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
+//     p.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod()));
+
+var corsOrigins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? ["http://localhost:5173"];
+builder.Services.AddCors(o => o.AddPolicy("frontend", p => p
+    .WithOrigins(corsOrigins)
+    .AllowAnyHeader()
+    .AllowAnyMethod()));
 
 var app = builder.Build();
 
@@ -69,6 +75,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync();
     await DataSeeder.SeedCoursesAsync(db, app.Logger);
     await DataSeeder.SeedOpportunitiesAsync(db, app.Logger);
 }
@@ -88,6 +95,7 @@ if (app.Environment.IsDevelopment())
 app.UseCors("frontend");
 app.UseAuthentication(); // сначала «кто ты»
 app.UseAuthorization();  // потом «что тебе можно»
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapControllers();
 
 app.Run();

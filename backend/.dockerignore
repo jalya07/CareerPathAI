@@ -1,0 +1,6 @@
+bin/
+obj/
+Storage/
+.vs/
+.idea/
+*.user
