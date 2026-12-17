@@ -9,7 +9,7 @@ import content from './helpContent.js';
 import '../styles/help.css';
 
 // Когда видео будет готово: положи файл в public/videos и впиши путь, например '/videos/guide.mp4'
-const VIDEO_URL = '';
+const VIDEO_URL = '/videos/guide.mp4';
 const PHONE = '+994502896446';
 const PHONE_DISPLAY = '050 289 64 46';
 const EMAIL = 'jalahasanli07@gmail.com';
