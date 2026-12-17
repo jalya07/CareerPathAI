@@ -103,3 +103,9 @@ button, input, select, textarea { font-family: inherit; }
     display: flex; align-items: center; justify-content: center;
 }
 .eye:hover { color: var(--text); }
+
+@media (max-width: 600px) {
+    .controls { gap: 8px; }
+    .pill button { padding: 6px 10px; font-size: 13px; }
+    .pill-label { display: none; }
+}

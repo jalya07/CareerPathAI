@@ -18,11 +18,13 @@ export default function TopControls() {
                 ))}
             </div>
             <div className="pill" role="group" aria-label="Theme">
-                <button type="button" className={theme === 'light' ? 'on' : ''} onClick={() => setTheme('light')}>
-                    ☀ {t('common.light')}
+                <button type="button" className={theme === 'light' ? 'on' : ''} onClick={() => setTheme('light')}
+                        title={t('common.light')} aria-label={t('common.light')}>
+                    ☀
                 </button>
-                <button type="button" className={theme === 'dark' ? 'on' : ''} onClick={() => setTheme('dark')}>
-                    ☾ {t('common.dark')}
+                <button type="button" className={theme === 'dark' ? 'on' : ''} onClick={() => setTheme('dark')}
+                        title={t('common.dark')} aria-label={t('common.dark')}>
+                    ☾
                 </button>
             </div>
         </div>

@@ -24,7 +24,7 @@ export default function AuthLayout({ title, subtitle, children }) {
             <header className="auth-bar">
                 <div className="logo">
                     <span className="logo-mark"><img src="/logo.png" alt="" /></span>
-                    CareerPath AI
+                    <span className="logo-text">CareerPath AI</span>
                 </div>
                 <TopControls />
             </header>
