@@ -2,6 +2,7 @@ using System.Security.Claims;
 using CareerPath.Api.Data;
 using CareerPath.Api.DTOs;
 using CareerPath.Api.Models;
+using CareerPath.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -69,8 +70,13 @@ public class OpportunitiesController(AppDbContext db) : ControllerBase
         return Ok(result);
     }
 
-    private static OpportunityDto ToDto(Opportunity o) => new(
-        o.Id, o.Title, o.Organization, o.Type.ToString(), o.Url,
-        o.Location, o.IsRemote, o.IsPaid, o.Deadline, o.Description,
-        o.Skills.Select(s => s.Skill.Name).ToList());
+    private static OpportunityDto ToDto(Opportunity o)
+    {
+        var a = OpportunityAvailability.Calculate(o, DateTime.UtcNow);
+        return new(
+            o.Id, o.Title, o.Organization, o.Type.ToString(), o.Url,
+            o.Location, o.IsRemote, o.IsPaid, o.Deadline, o.Description,
+            o.Skills.Select(s => s.Skill.Name).ToList(),
+            a.Status.ToString(), a.OpensAt, a.ClosesAt, o.LastCheckedAt);
+    }
 }

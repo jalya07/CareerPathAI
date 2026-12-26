@@ -252,6 +252,12 @@ namespace CareerPath.Api.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("ClosesDay")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("ClosesMonth")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime?>("Deadline")
                         .HasColumnType("timestamp with time zone");
 
@@ -259,15 +265,27 @@ namespace CareerPath.Api.Data.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<bool>("IsAlwaysOpen")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("IsPaid")
                         .HasColumnType("boolean");
 
                     b.Property<bool>("IsRemote")
                         .HasColumnType("boolean");
 
+                    b.Property<DateTime?>("LastCheckedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("Location")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<int?>("OpensDay")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("OpensMonth")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Organization")
                         .IsRequired()

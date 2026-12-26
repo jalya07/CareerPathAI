@@ -14,6 +14,15 @@ public class Opportunity
     public bool IsPaid { get; set; }
     public DateTime? Deadline { get; set; }
     public string Description { get; set; } = string.Empty;
+    
+    // Обычное окно набора, повторяется каждый год. null = неизвестно
+    public int? OpensMonth { get; set; }     // 4  = апрель
+    public int? OpensDay { get; set; }       // 10 = 10-е число
+    public int? ClosesMonth { get; set; }    // 5  = май
+    public int? ClosesDay { get; set; }      // 10
+
+    public bool IsAlwaysOpen { get; set; }        // проекты и волонтёрство без дедлайна
+    public DateTime? LastCheckedAt { get; set; }  // когда данные последний раз проверялись
 
     public List<OpportunitySkill> Skills { get; set; } = [];
 }
