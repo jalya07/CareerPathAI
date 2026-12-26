@@ -52,7 +52,13 @@ builder.Services.AddScoped<PortfolioService>();
 builder.Services.AddHttpClient<GeminiService>(client =>
 {
     client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
-    client.Timeout = TimeSpan.FromSeconds(60);
+    client.Timeout = TimeSpan.FromSeconds(25);   // было 60: долго не ждём, есть запасной AI
+});
+
+builder.Services.AddHttpClient<OpenAiService>(client =>
+{
+    client.BaseAddress = new Uri("https://api.openai.com/");
+    client.Timeout = TimeSpan.FromSeconds(40);
 });
 
 builder.Services.AddControllers();
