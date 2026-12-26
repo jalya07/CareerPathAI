@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 
 namespace CareerPath.Api.Services;
 
-public class GeminiService(HttpClient http, IConfiguration config, ILogger<GeminiService> logger)
+public class GeminiService(HttpClient http, IConfiguration config, OpenAiService openAi, ILogger<GeminiService> logger)
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -12,17 +12,30 @@ public class GeminiService(HttpClient http, IConfiguration config, ILogger<Gemin
         NumberHandling = JsonNumberHandling.AllowReadingFromString
     };
 
-    private const int MaxAttempts = 4;
-    private static readonly int[] DelaysMs = [1000, 3000, 6000];
+    private const int GeminiAttempts = 2;   // 2 быстрые попытки, потом запасной AI
 
     /// <summary>Отправляет запрос в Gemini и возвращает ответ в виде JSON-строки.
-    /// При перегрузке, лимите или таймауте повторяет с растущей паузой.</summary>
+    /// Если Gemini не ответил за 2 попытки — спрашиваем OpenAI.</summary>
     public async Task<string> GenerateJsonAsync(string systemPrompt, string userContent, CancellationToken ct = default)
+    {
+        try
+        {
+            return await GenerateWithGeminiAsync(systemPrompt, userContent, ct);
+        }
+        catch (Exception ex) when ((ex is HttpRequestException or TaskCanceledException)
+                                   && !ct.IsCancellationRequested && openAi.IsConfigured)
+        {
+            logger.LogWarning("Gemini failed ({Error}), switching to OpenAI", ex.Message);
+            var text = await openAi.GenerateJsonAsync(systemPrompt, userContent, ct);
+            return CleanJson(text);
+        }
+    }
+
+    private async Task<string> GenerateWithGeminiAsync(string systemPrompt, string userContent, CancellationToken ct)
     {
         var apiKey = config["Gemini:ApiKey"]
                      ?? throw new InvalidOperationException("Gemini:ApiKey is not configured");
-        var mainModel = config["Gemini:Model"] ?? "gemini-3.5-flash-lite";
-        var fallbackModel = config["Gemini:FallbackModel"];   // необязательная запасная модель
+        var model = config["Gemini:Model"] ?? "gemini-3.5-flash-lite";
 
         var body = new
         {
@@ -33,9 +46,6 @@ public class GeminiService(HttpClient http, IConfiguration config, ILogger<Gemin
 
         for (var attempt = 1; ; attempt++)
         {
-            // Последняя попытка — на запасной модели, если она указана
-            var model = attempt == MaxAttempts && !string.IsNullOrWhiteSpace(fallbackModel) ? fallbackModel : mainModel;
-
             using var request = new HttpRequestMessage(HttpMethod.Post, $"v1beta/models/{model}:generateContent")
             {
                 Content = JsonContent.Create(body)
@@ -48,14 +58,13 @@ public class GeminiService(HttpClient http, IConfiguration config, ILogger<Gemin
                 var raw = await response.Content.ReadAsStringAsync(ct);
                 var status = (int)response.StatusCode;
 
-                // 429 = лимит запросов, 5xx = перегрузка у Google: ждём и пробуем ещё раз
-                if ((status == 429 || status >= 500) && attempt < MaxAttempts)
+                // 429 = лимит, 5xx = перегрузка у Google: одна короткая пауза и ещё попытка
+                if ((status == 429 || status >= 500) && attempt < GeminiAttempts)
                 {
                     var delay = response.Headers.RetryAfter?.Delta?.TotalMilliseconds is double retryAfter
-                        ? (int)Math.Min(retryAfter, 10000)
-                        : DelaysMs[attempt - 1];
-                    logger.LogWarning("Gemini {Model} returned {Status}, retry {Attempt} in {Delay} ms",
-                        model, status, attempt, delay);
+                        ? (int)Math.Min(retryAfter, 3000)
+                        : 1000;
+                    logger.LogWarning("Gemini {Model} returned {Status}, retry in {Delay} ms", model, status, delay);
                     await Task.Delay(delay, ct);
                     continue;
                 }
@@ -70,14 +79,14 @@ public class GeminiService(HttpClient http, IConfiguration config, ILogger<Gemin
                 if (text is null)
                 {
                     // Ответ заблокирован фильтром или пустой
-                    logger.LogWarning("Gemini returned no text (attempt {Attempt}): {Body}", attempt, raw);
-                    if (attempt < MaxAttempts) continue;
+                    logger.LogWarning("Gemini returned no text (attempt {Attempt})", attempt);
+                    if (attempt < GeminiAttempts) continue;
                     throw new HttpRequestException("Gemini returned an empty response");
                 }
 
                 return CleanJson(text);
             }
-            catch (TaskCanceledException) when (!ct.IsCancellationRequested && attempt < MaxAttempts)
+            catch (TaskCanceledException) when (!ct.IsCancellationRequested && attempt < GeminiAttempts)
             {
                 logger.LogWarning("Gemini timeout, retry {Attempt}", attempt);
             }
@@ -97,7 +106,7 @@ public class GeminiService(HttpClient http, IConfiguration config, ILogger<Gemin
             }
             catch (JsonException ex) when (attempt < 2)
             {
-                logger.LogWarning(ex, "Invalid JSON from Gemini, asking again. Start: {Json}",
+                logger.LogWarning(ex, "Invalid JSON from AI, asking again. Start: {Json}",
                     json.Length > 300 ? json[..300] : json);
             }
         }
