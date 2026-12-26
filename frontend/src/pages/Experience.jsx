@@ -147,6 +147,10 @@ export default function Experience() {
                 <div className="card best-card">
                     <div className="ring" style={{ '--p': best.matchPercent }}><span>{best.matchPercent}%</span></div>
                     <div>
+                        <span className="small">{t('experience.bestTitle')}</span>
+                        <b style={{ display: 'block', fontSize: 16, margin: '2px 0 4px' }}>
+                            {best.opportunity.title} · {best.opportunity.organization}
+                        </b>
                         <div style={{ margin: '4px 0' }}><AvailabilityBadge o={best.opportunity} /></div>
                         <span className="small">
               {best.missingSkills.length === 0
