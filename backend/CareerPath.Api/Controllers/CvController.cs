@@ -14,7 +14,7 @@ namespace CareerPath.Api.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-public class CvController(AppDbContext db, CvTextService cvText, CvAnalysisService cvAnalysis, IWebHostEnvironment env) : ControllerBase
+public class CvController(AppDbContext db, CvTextService cvText, CvAnalysisService cvAnalysis, IWebHostEnvironment env, ILogger<CvController> logger) : ControllerBase
 {
     private const long MaxFileSize = 5 * 1024 * 1024; // 5 MB
 
@@ -50,8 +50,10 @@ public class CvController(AppDbContext db, CvTextService cvText, CvAnalysisServi
         {
             text = cvText.ExtractText(stream);
         }
-        catch
+        catch (Exception ex)
         {
+            // Записываем настоящую причину в лог, чтобы видеть, почему PDF не прочитался
+            logger.LogWarning(ex, "Could not read PDF {FileName}", file.FileName);
             return BadRequest("PDF oxunmadı. Fayl zədələnmiş ola bilər");
         }
         if (text.Length < 50)
